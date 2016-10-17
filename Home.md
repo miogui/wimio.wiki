@@ -52,21 +52,37 @@ That's all, you can now display your icon with: `display.drawXbm(x , y , width, 
  
 #### Uploading
 Be sure you have settup all value needed :
+
 `// Global Setting`
+
 `// your network SSID (name)`
+
 `char ssid[] = "your_ssid";`
+
 `// your network password`
+
 `char pass[] = "password";`
+
 `// MQTT broker server`
+
 `const char* mqtt_server = "broker.hivemq.com";`
+
 `// Client name, use any name you want`
+
 `const char* clientID = "wimio1";`
+
 `const char* outTopic = "wimio1/outTopic";`
+
 `const char* outTopic1 = "wimio1/Temperature";`
+
 `const char* outTopic2 = "wimio1/Humidity";`
+
 `const char* outTopic3 = "wimio1/Luminosity";`
+
 `const char* inTopic = "wimio1/inTopic";`
+
 `String apiKey = "XXXXXXXXXXXXXXXX";`
+
 `const char* tsserver = "api.thingspeak.com";`
 
 
