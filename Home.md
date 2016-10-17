@@ -18,10 +18,10 @@ I started to use his code and then added my own code, if you want also display w
 
 #### Wiring
 In order to get your wimIO working you just have to connect SCL pins (of screen and TLS2561) on GPIO5 of the esp8266, connect SDA on GPIO4 and data of DHT22 on GPIO2 with a 10k pull-up. 
-
+![Wiring diagramm](https://github.com/miogui/wimio/raw/master/wimIO%20Sketch_bb.png)
 
 ## Software requirement:
-
+Arduino + library esp8266 + adafruit TSL2561 library
 
 #### Thingspeak, MQTT
 
