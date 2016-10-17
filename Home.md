@@ -23,13 +23,52 @@ In order to get your wimIO working you just have to connect SCL pins (of screen 
 ## Software requirement:
 Arduino + library esp8266 + adafruit TSL2561 library
 
-#### Thingspeak, MQTT
+#### Thingspeak
+First signup for the new account in thingspeak at  [https://www.thingspeak.com](https://www.thingspeak.com)
+Login to your account and  click on the channels icon.
+Create a new channel by clicking on the “Create New Channel” button.
+Give a name for your project and fill the field column:
++ Field1: Temperature
++ Field2: Humidty
++ Field3: Luminosity
+Click the Update “Channel button” after completing the Channel Settings.
+Click on the API Keys tab and copy down the API_KEY value.
+Paste the API Key on Wimio.ino : String apiKey = "xxxxxxxxxxxxxxxxx";
 
 #### Third party Library
+In order to use the TSL2561 you need to add the adafruit TSL2561 library : https://github.com/adafruit/TSL2561-Arduino-Library.
+This library is intend to run with standard arduino (AVR) board, to use this library with an ESP8266 board, please modify the TSL2561.cpp as follow:
+suppress "#include <util/delay.h>"
+change "#include <avr/pgmspace.h>" in "#include <pgmspace.h>"
+add "#define _delay_ms(ms) delayMicroseconds((ms) * 1000)" just after "#include "TSL2561.h""
+
 
 #### Create your own icons
+To create new icon, use gimp and export to xbm format (do not tick any trickbox)
+Then open the file saved with your favorite editor and copy the content inside the icons.h file.
+remove "static" descriptor ...
 
+That's all, you can now display your icon with: "display.drawXbm(x , y , width, height, name_of_file);"
+ 
 #### Uploading
+Be sure you have settup all value needed :
+`// Global Setting
+// your network SSID (name)
+char ssid[] = "your_ssid";
+// your network password
+char pass[] = "password";
+// MQTT broker server
+const char* mqtt_server = "broker.hivemq.com";
+// Client name, use any name you want
+const char* clientID = "wimio1";
+const char* outTopic = "wimio1/outTopic";
+const char* outTopic1 = "wimio1/Temperature";
+const char* outTopic2 = "wimio1/Humidity";
+const char* outTopic3 = "wimio1/Luminosity";
+const char* inTopic = "wimio1/inTopic";
+String apiKey = "XXXXXXXXXXXXXXXX";
+const char* tsserver = "api.thingspeak.com";`
+
 
 ## Issue and future improvements
 #### Issue
