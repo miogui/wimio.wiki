@@ -8,6 +8,7 @@ The whole project is running over Arduino with some additionals module see part 
 A special thanks to @squix78 and his fantastic weather station : https://github.com/squix78/esp8266-projects/tree/master/arduino-ide/weather-station-v2
 I started to use his code and then added my own code, if you want also display weather forecast the code could easily be merge.
 
+
 ## Hardware requirement:
 #### BOM
 + [Witty cloud ESP12F](https://fr.aliexpress.com/item/ESP8266-serial-WIFI-Witty-cloud-Development-Board-ESP-12F-module-MINI-nodemcu/32566502491.html?spm=2114.06010108.3.1.IhonA2&ws_ab_test=searchweb201556_0,searchweb201602_1_10065_10068_112_10069_110_111_418_10017_109_108_10060_10061_10062_10057_10056_10055_10054_10059_10058_10073_10072_10070_10052_10053_10050_10051,searchweb201603_4&btsid=27a84b4d-a1e6-4a92-bde2-c7923b65d879)
@@ -16,8 +17,12 @@ I started to use his code and then added my own code, if you want also display w
 + [TLS2561 luminosity sensor](https://fr.aliexpress.com/item/TSL2561-Luminosity-Sensor-Breakout-infrared-Light-Sensor-integrating-sensor/32600182691.html?spm=2114.06010108.3.2.AolcbO&ws_ab_test=searchweb201556_0,searchweb201602_1_10065_10068_112_10069_110_111_418_10017_109_108_10060_10061_10062_10057_10056_10055_10054_10059_10058_10073_10072_10070_10052_10053_10050_10051,searchweb201603_4&btsid=ed8dcc3c-3aac-4ee8-b985-4a517e75a9cd) 
 
 #### Wiring
+In order to get your wimIO working you just have to connect SCL pins (of screen and TLS2561) on GPIO5 of the esp8266, connect SDA on GPIO4 and data of DHT22 on GPIO2 with a 10k pull-up. 
+
 
 ## Software requirement:
+
+
 #### Thingspeak, MQTT
 
 #### Third party Library
@@ -27,3 +32,12 @@ I started to use his code and then added my own code, if you want also display w
 #### Uploading
 
 ## Issue and future improvements
+#### Issue
+Actually the temperature sensor is corrupted by the esp8266 board temperature when runing with MQTT. As a workaround you need to move apart the DHT22 or reduce heating of the esp8266, by stopping polling of MQTT and put the esp8266 in low power state when the esp8266 doesn't need to run.
+
+#### Improvements
+A lot of futur developpement are already in the pipe:
++ Add an example to monitor others wimIO sensors on one wimIO (already working, just need to cleanup the code)
++ Add an example to monitor soil moisture, Co2, barometer(BMP085), etc...
++ Add a configuration file to be able to select what you want to see and monitor (humidity/temperature/luminosity/weather/finance/alert/MQTT/thingspeak/etc...)
++ Add a web-server to configure anything you want (SSID, chanel name etc...)
